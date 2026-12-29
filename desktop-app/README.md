@@ -1,0 +1,44 @@
+# Uicuaminhtri Desktop
+
+Ứng dụng desktop native viết bằng Rust cho Windows. App dùng eframe/egui với backend đồ họa OpenGL để vẽ dock, các lớp nền chuyển động nhẹ và hiệu ứng glassmorphism; không dùng JavaScript hoặc Electron làm lõi desktop.
+
+## Yêu cầu
+
+- Windows 10/11
+- Rust stable với target `x86_64-pc-windows-msvc`
+- Visual Studio Build Tools 2022, workload **Desktop development with C++**
+- Windows 10/11 SDK
+- GPU/driver hỗ trợ OpenGL cho tăng tốc hiển thị
+
+## Build và chạy
+
+Mở PowerShell tại thư mục `desktop-app`:
+
+```powershell
+cargo fmt --check
+cargo check
+cargo run --release
+```
+
+Để tạo executable tối ưu:
+
+```powershell
+cargo build --release
+```
+
+`cargo build` trên MSVC cần linker `link.exe` và Windows SDK. Nếu máy chưa có, cài Visual Studio Build Tools từ [trang tải chính thức](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022), chọn workload **Desktop development with C++** và Windows 10/11 SDK; sau đó chạy lệnh từ **Developer PowerShell for VS 2022** hoặc mở terminal mới.
+
+## Tính năng
+
+- Dock ở cạnh dưới với phóng đại khi rê chuột và dấu chấm cho ứng dụng đã mở từ dock trong phiên hiện tại.
+- Lối tắt GitHub, VS Code, Google Antigravity, Claude, GitHub Copilot và GitHub Copilot CLI.
+- Nền gradient chuyển động chậm được vẽ bằng primitive GPU, chỉ yêu cầu vẽ lại khoảng 30 lần/giây.
+- Thả tệp `.txt` vào vùng note hoặc dock để xem tối đa 5 dòng đầu. Đọc tối đa 64 KiB, giới hạn độ dài từng dòng và thay thế chuỗi UTF-8 lỗi; BOM UTF-16 LE/BE được giải mã an toàn.
+
+Chấm trạng thái trên dock cho biết app đã được mở từ phiên desktop hiện tại; nó không theo dõi việc người dùng đóng ứng dụng bên ngoài dock.
+
+## Ghi công và giấy phép
+
+Dock Windows lấy cảm hứng từ [Smooth](https://github.com/fursonek/smooth) của fursonek (GPL-3.0). Không có mã nguồn của Smooth được sao chép vào ứng dụng này. Dự án được phát hành theo **GPL-3.0-only**; mã nguồn ứng dụng nằm trong thư mục này của repository và văn bản giấy phép có tại [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html).
+
+Đồ họa nền chuyển động được phát triển độc lập, lấy cảm hứng từ mục tiêu nhẹ và tiết kiệm tài nguyên của **Sky Wallpaper**. Ghi công: [HordSky / sky-wallpaper](https://github.com/HordSky/sky-wallpaper) (MIT).
