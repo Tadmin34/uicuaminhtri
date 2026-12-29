@@ -1,38 +1,28 @@
-# uicuaminhtri
+# Uicuaminhtri Desktop
 
-Landing page portfolio tiếng Việt cho học sinh THPT định hướng Cơ điện tử máy tính. Dự án web dùng React và Vite; hiệu ứng nền, glassmorphism và tương tác được làm bằng CSS để giữ trang nhẹ và không cần thư viện animation riêng.
+Ứng dụng desktop native cho Windows, viết bằng Rust và Win32. Không có HTML, CSS, JavaScript, React, WebView hoặc Electron trong giao diện hay lõi ứng dụng.
 
-## Portfolio web
+## Build và chạy
 
-```powershell
-npm install
-npm run dev
-```
-
-Tạo bản production bằng `npm run build`.
-
-### Tùy chỉnh portfolio
-
-Mở `src/App.jsx` và cập nhật các hằng số ở đầu file:
-
-- `PROFILE`: tên, vai trò, định hướng, giới thiệu, email và đường dẫn ảnh đại diện. Để `avatar` trống sẽ hiện ảnh minh họa mặc định.
-- `PROJECTS`: tiêu đề, mô tả, nhãn và loại dự án.
-- `SKILLS`: chủ đề hoặc kỹ năng cần giới thiệu.
-- `SOCIAL_LINKS`: điền `href` cho mạng xã hội; mục chưa có liên kết sẽ không hiển thị.
-
-Nền aurora và chuyển động tôn trọng cài đặt `prefers-reduced-motion` của thiết bị.
-
-## Ứng dụng desktop Windows
-
-Ứng dụng native nằm trong [`desktop-app`](desktop-app/README.md). Cần Rust stable (MSVC toolchain), Visual Studio Build Tools với workload **Desktop development with C++**, và Windows 10/11 SDK.
+Cần Windows 10/11, Rust stable với target `x86_64-pc-windows-msvc`, Visual Studio Build Tools 2022 (workload **Desktop development with C++**) và Windows SDK.
 
 ```powershell
 cd desktop-app
+cargo fmt --check
+cargo test
 cargo run --release
 ```
 
-## Nguồn tham khảo và giấy phép
+Tạo executable tối ưu bằng `cargo build --release`. Build local trên MSVC cần `link.exe`; nếu thiếu, cài workload C++ và Windows SDK, rồi chạy lệnh từ Developer PowerShell for Visual Studio.
 
-Ứng dụng Rust được phát triển độc lập, không sao chép mã nguồn từ các dự án tham khảo. Thiết kế dock Windows tham khảo ý tưởng từ [Smooth](https://github.com/fursonek/smooth), một dự án GPL-3.0. Đồ họa nền chuyển động lấy cảm hứng từ mục tiêu tiết kiệm tài nguyên của [Sky Wallpaper](https://github.com/HordSky/sky-wallpaper); tác giả HordSky được ghi công, kèm liên kết, trong README của ứng dụng.
+## Chức năng
 
-Mã nguồn desktop-app được phát hành theo GPL-3.0-only để giữ tương thích với yêu cầu copyleft nếu sau này tích hợp mã GPL; mã nguồn của dự án này được cung cấp trong repository. Portfolio web hiện vẫn là ứng dụng React/Vite độc lập.
+- Dock glass ở cạnh dưới với magnification khi rê chuột, app launcher và dấu chỉ phiên đã mở từ dock.
+- Pill ghi chú nhận tệp `.txt`, chỉ đọc tối đa 64 KiB và hiển thị tối đa 5 dòng; hỗ trợ UTF-8 và BOM UTF-16 LE/BE.
+- Chuyển động nền nhẹ bằng Win32; DWM backdrop được dùng khi Windows hỗ trợ.
+- Lối tắt GitHub, VS Code, Google Antigravity, Claude, GitHub Copilot và Copilot CLI.
+- GitHub Actions build Windows x64, lưu `.exe` làm workflow artifact và tạo GitHub Release khi push tag `v*`. Xem [hướng dẫn build và phát hành](desktop-app/README.md).
+
+## Credits và license
+
+Thiết kế dock lấy cảm hứng từ [Smooth](https://github.com/fursonek/smooth) của fursonek, dự án GPL-3.0. Nền động lấy cảm hứng từ [Sky Wallpaper](https://github.com/HordSky/sky-wallpaper) của HordSky, dự án MIT. Không sao chép mã nguồn từ hai dự án; các liên kết/tác giả được ghi công để minh bạch nguồn cảm hứng. Ứng dụng được cấp phép GPL-3.0-only và mã nguồn được cung cấp trong repository.

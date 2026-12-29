@@ -1,10 +1,6 @@
 [package]
 name = "uicuaminhtri-desktop"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "GPL-3.0-only"
-description = "A lightweight Rust desktop dock for Windows"
-
-[dependencies]
-eframe = "0.31"
-webbrowser = "1"
+description = "A lightweight native Win32 desktop dock for Windows"
