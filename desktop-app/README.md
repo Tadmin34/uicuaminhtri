@@ -26,6 +26,17 @@ cargo run --release
 cargo build --release
 ```
 
+### Tải bản build từ GitHub
+
+Mỗi lần push lên nhánh `tadmin34-native-rust-desktop-app`, GitHub Actions sẽ build Windows x64 và lưu executable `uicuaminhtri-desktop-windows-x64.exe` thành artifact của workflow trong 14 ngày. Tạo tag `v*` và push tag để workflow tạo GitHub Release kèm executable:
+
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Sau khi workflow chạy thành công, tải file từ tab **Releases** của repository.
+
 `cargo build` trên MSVC cần linker `link.exe` và Windows SDK. Nếu máy chưa có, cài Visual Studio Build Tools từ [trang tải chính thức](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022), chọn workload **Desktop development with C++** và Windows 10/11 SDK; sau đó chạy lệnh từ **Developer PowerShell for VS 2022** hoặc mở terminal mới.
 
 ## Tính năng

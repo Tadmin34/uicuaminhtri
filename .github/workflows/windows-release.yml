@@ -1,0 +1,75 @@
+name: Windows desktop build
+
+on:
+  push:
+    branches:
+      - tadmin34-native-rust-desktop-app
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Windows x64
+    runs-on: windows-2022
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          target: x86_64-pc-windows-msvc
+
+      - name: Check formatting
+        run: cargo fmt --manifest-path desktop-app/Cargo.toml -- --check
+
+      - name: Build release executable
+        run: cargo build --manifest-path desktop-app/Cargo.toml --release --target x86_64-pc-windows-msvc
+
+      - name: Stage executable
+        shell: pwsh
+        run: |
+          $buildDirectory = "desktop-app/target/x86_64-pc-windows-msvc/release"
+          $executables = @(Get-ChildItem -Path $buildDirectory -Filter "*.exe" -File)
+          if ($executables.Count -ne 1) {
+            throw "Expected one release executable in $buildDirectory, found $($executables.Count)."
+          }
+
+          New-Item -ItemType Directory -Path "dist" -Force | Out-Null
+          Copy-Item -Path $executables[0].FullName -Destination "dist/uicuaminhtri-desktop-windows-x64.exe"
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: uicuaminhtri-desktop-windows-x64
+          path: dist/uicuaminhtri-desktop-windows-x64.exe
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Download Windows executable
+        uses: actions/download-artifact@v4
+        with:
+          name: uicuaminhtri-desktop-windows-x64
+          path: dist
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: dist/uicuaminhtri-desktop-windows-x64.exe
